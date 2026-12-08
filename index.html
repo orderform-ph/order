@@ -41,6 +41,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
 #iof button { display: inline-block; width: auto; font-size: 15px; font-weight: 500; font-family: Roboto, Arial, Helvetica, sans-serif; padding: 10px 28px; border: 0; border-radius: 4px; background: #673ab7; color: #fff; margin: 0; text-transform: none; letter-spacing: .3px; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
 #iof button:disabled { background: #9e8fc4; }
 #iof .btn2 { display: inline-block; text-decoration: none; background: #673ab7; color: #fff; font-weight: 500; font-size: 15px; padding: 10px 24px; border-radius: 4px; margin-top: 14px; }
+#iof .again { display: inline-block; color: #673ab7; text-decoration: underline; font-size: 15px; padding: 8px 0 2px; }
 #iof .top { display: none; background: #fce8e6; border: 1px solid #d93025; color: #a50e0e; border-radius: 8px; padding: 12px 16px; margin: 0 0 12px; font-size: 15px; }
 #iof table { width: 100%; border-collapse: collapse; border: 0; margin: 10px 0 0; }
 #iof td { padding: 8px 4px; vertical-align: top; border: 0; border-bottom: 1px solid #e8eaed; font-size: 15px; text-align: left; color: #202124; }
@@ -124,6 +125,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
   <div class="head">
     <div class="title">Order Form</div>
     <p class="desc" id="iof-okline">We got your order form. Thank you!</p>
+    <a class="again" id="iof-again" href="#">Submit another form</a>
   </div>
   <div class="field">
     <div class="lab"><b>Your copy</b></div>
@@ -143,7 +145,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
   </div>
 </div>
 
-<div class="ver">Form version 5.8 (web page)</div>
+<div class="ver">Form version 5.9 (web page)</div>
 </div>
 </div>
 <script>
@@ -342,8 +344,28 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     if (shop) { var a = $('igbtn'); a.href = 'https://ig.me/m/' + encodeURIComponent(shop); a.style.display = 'inline-block'; }
     $('formView').style.display = 'none';
     $('thanks').style.display = 'block';
-    window.scrollTo(0, 0);
+    toTop();
   }
+  function toTop() { window.scrollTo(0, 0); }
+
+  // "Submit another form": a fresh empty form on the same page (no need to open the link again)
+  function newForm() {
+    var t = ['ig', 'name', 'phone', 'street', 'website'];
+    for (var i = 0; i < t.length; i++) $(t[i]).value = '';
+    prefillIg();
+    seq.city++; seq.brgy++;
+    $('area').value = '';
+    oneOption($('city'), 'Choose your province first', true);
+    oneOption($('brgy'), 'Choose your city first', true);
+    $('brgyHelp').textContent = '';
+    pickBank('');
+    clearBad();
+    glow('area');
+    $('thanks').style.display = 'none';
+    $('formView').style.display = '';
+    toTop();
+  }
+  $('again').addEventListener('click', function (e) { e.preventDefault(); newForm(); });
 
   function send() {
     if (busy) return;
@@ -383,8 +405,11 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     (function (id) { $(id).addEventListener('change', function () { setBad(id, ''); if (id === 'area') { setBad('city', ''); setBad('brgy', ''); } if (id === 'city') setBad('brgy', ''); }); })(picked[pi]);
   }
 
-  var ig0 = cleanIg(param('ig'));
-  if (ig0 && /^[A-Za-z0-9._]{1,30}$/.test(ig0)) $('ig').value = ig0;
+  function prefillIg() {
+    var ig0 = cleanIg(param('ig'));
+    if (ig0 && /^[A-Za-z0-9._]{1,30}$/.test(ig0)) $('ig').value = ig0;
+  }
+  prefillIg();
   loadAreas();
   api('config', {}, function (j) { if (j && j.shop) shop = j.shop; }, function () {});
 })();
