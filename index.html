@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order Form</title>
+<style>
+html, body { margin: 0; padding: 0; background: #f0ebf8; }
+#iof, #iof * { box-sizing: border-box; }
+#iof div, #iof p, #iof span, #iof label, #iof td, #iof b, #iof u, #iof a, #iof option { line-height: 1.45; letter-spacing: normal; text-indent: 0; }
+#iof p { margin: 0; padding: 0; }
+#iof { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483647; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #f0ebf8; color: #202124; font-family: Roboto, Arial, Helvetica, sans-serif; font-size: 16px; text-align: left; margin: 0; padding: 0; }
+#iof .in { max-width: 640px; margin: 0 auto; padding: 12px 10px 40px; }
+#iof .head { background: #fff; border: 1px solid #dadce0; border-top: 10px solid #673ab7; border-radius: 8px; padding: 18px 20px 16px; margin: 0 0 12px; }
+#iof .title { font-size: 28px; font-weight: 400; margin: 0 0 10px; color: #202124; }
+#iof .desc { font-size: 15px; color: #202124; margin: 0 0 8px; }
+#iof .req { color: #d93025; font-size: 14px; margin-top: 12px; border-top: 1px solid #dadce0; padding-top: 10px; }
+#iof .field { background: #fff; border: 1px solid #dadce0; border-left: 1px solid #dadce0; border-radius: 8px; padding: 20px 20px 22px; margin: 0 0 12px; }
+#iof .field.next { border-left: 6px solid #4285f4; padding-left: 15px; }
+#iof .field.bad { border: 1px solid #d93025; border-left-width: 1px; padding-left: 20px; }
+#iof .field.bad.next { border-left: 6px solid #d93025; padding-left: 15px; }
+#iof label, #iof .lab { display: block; font-size: 16px; font-weight: 400; color: #202124; margin: 0 0 6px; }
+#iof .star { color: #d93025; }
+#iof .help { color: #5f6368; font-size: 13px; margin: 0 0 12px; }
+#iof input[type=text], #iof input[type=tel] { display: block; width: 100%; max-width: 100%; height: auto; font-size: 16px; font-family: Roboto, Arial, Helvetica, sans-serif; padding: 8px 0 6px; margin: 10px 0 0; border: 0; border-bottom: 1px solid #dadce0; border-radius: 0; background: transparent; color: #202124; box-shadow: none; outline: none; -webkit-appearance: none; }
+#iof input[type=text]:focus, #iof input[type=tel]:focus { border-bottom: 2px solid #673ab7; padding-bottom: 5px; }
+#iof select { display: block; width: 100%; max-width: 100%; height: auto; font-size: 16px; font-family: Roboto, Arial, Helvetica, sans-serif; padding: 12px 10px; margin: 10px 0 0; border: 1px solid #dadce0; border-radius: 4px; background: #fff; color: #202124; box-shadow: none; }
+#iof select:disabled { background: #f1f3f4; color: #80868b; }
+#iof .err { display: none; color: #d93025; font-size: 13px; margin-top: 10px; }
+#iof .err:before { content: "\24D8  "; }
+#iof .bad input[type=text], #iof .bad input[type=tel] { border-bottom-color: #d93025; }
+#iof .bad select { border-color: #d93025; }
+#iof .bad .err { display: block; }
+#iof .banks { margin-top: 6px; }
+#iof .bank { display: block; position: relative; padding: 10px 0 10px 40px; font-size: 16px; cursor: pointer; color: #202124; background: transparent; border: 0; }
+#iof .bank:before { content: ""; position: absolute; left: 0; top: 50%; margin-top: -10px; width: 20px; height: 20px; border: 2px solid #5f6368; border-radius: 50%; background: #fff; }
+#iof .bank.on:before { border-color: #673ab7; box-shadow: inset 0 0 0 4px #fff; background: #673ab7; }
+#iof .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+#iof .row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 0; }
+#iof button { display: inline-block; width: auto; font-size: 15px; font-weight: 500; font-family: Roboto, Arial, Helvetica, sans-serif; padding: 10px 28px; border: 0; border-radius: 4px; background: #673ab7; color: #fff; margin: 0; text-transform: none; letter-spacing: .3px; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+#iof button:disabled { background: #9e8fc4; }
+#iof .btn2 { display: inline-block; text-decoration: none; background: #673ab7; color: #fff; font-weight: 500; font-size: 15px; padding: 10px 24px; border-radius: 4px; margin-top: 14px; }
+#iof .top { display: none; background: #fce8e6; border: 1px solid #d93025; color: #a50e0e; border-radius: 8px; padding: 12px 16px; margin: 0 0 12px; font-size: 15px; }
+#iof table { width: 100%; border-collapse: collapse; border: 0; margin: 10px 0 0; }
+#iof td { padding: 8px 4px; vertical-align: top; border: 0; border-bottom: 1px solid #e8eaed; font-size: 15px; text-align: left; color: #202124; }
+#iof td.k { color: #5f6368; width: 34%; }
+#iof .small { color: #5f6368; font-size: 13px; margin: 10px 0 0; }
+#iof .ver { text-align: center; color: #9aa0a6; font-size: 11px; margin: 18px 0 0; }
+#iof { position: static; overflow: visible; min-height: 100vh; z-index: auto; }
+</style>
+</head>
+<body>
+<noscript><div style="background:#fce8e6;padding:14px;font-family:Arial,sans-serif">Please tap the 3 dots at the top right and choose Open in external browser.</div></noscript>
+<div id="iof">
+<div class="in">
+<div id="iof-formView">
+  <div class="head">
+    <div class="title">Order Form</div>
+    <p class="desc">Please answer <b>all</b> the questions. We use your details only to ship your order.</p>
+    <p class="desc"><b>After you press Submit, please send us screenshots of your orders in our Instagram chat.</b> Then we will send you your total invoice.</p>
+    <div class="req">* Indicates required question</div>
+  </div>
+
+  <div class="top" id="iof-top"></div>
+
+  <div class="field" id="iof-f-ig">
+    <label for="iof-ig">Your Instagram username <span class="star">*</span></label>
+    <p class="help">Your name on Instagram. No @ needed.</p>
+    <input type="text" id="iof-ig" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Your answer">
+    <div class="err"></div>
+  </div>
+  <div class="field" id="iof-f-name">
+    <label for="iof-name">Name of the person who will receive the package <span class="star">*</span></label>
+    <input type="text" id="iof-name" maxlength="80" autocomplete="name" placeholder="Your answer">
+    <div class="err"></div>
+  </div>
+  <div class="field" id="iof-f-phone">
+    <label for="iof-phone">Contact number <span class="star">*</span></label>
+    <p class="help">The courier will call or text this number. Example: 09171234567</p>
+    <input type="tel" id="iof-phone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Your answer">
+    <div class="err"></div>
+  </div>
+
+  <div class="field next" id="iof-f-area">
+    <label for="iof-area">Province <span class="star">*</span></label>
+    <p class="help">Living in Metro Manila? Choose Metro Manila (NCR).</p>
+    <select id="iof-area"><option value="">Loading...</option></select>
+    <div class="err"></div>
+  </div>
+  <div class="field" id="iof-f-city">
+    <label for="iof-city">City or municipality <span class="star">*</span></label>
+    <select id="iof-city" disabled><option value="">Choose your province first</option></select>
+    <div class="err"></div>
+  </div>
+  <div class="field" id="iof-f-brgy">
+    <label for="iof-brgy">Barangay <span class="star">*</span></label>
+    <select id="iof-brgy" disabled><option value="">Choose your city first</option></select>
+    <p class="small" id="iof-brgyHelp"></p>
+    <div class="err"></div>
+  </div>
+  <div class="field" id="iof-f-street">
+    <label for="iof-street">House number and street <span class="star">*</span></label>
+    <input type="text" id="iof-street" maxlength="120" autocomplete="street-address" placeholder="Your answer">
+    <div class="err"></div>
+  </div>
+
+  <div class="field" id="iof-f-bank">
+    <div class="lab">Which bank will you pay to? <span class="star">*</span></div>
+    <div class="banks">
+      <div class="bank" data-bank="BPI" role="radio" tabindex="0">BPI</div>
+      <div class="bank" data-bank="BDO" role="radio" tabindex="0">BDO</div>
+    </div>
+    <div class="err"></div>
+  </div>
+
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" id="iof-website" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="row"><button id="iof-send" type="button">Submit</button></div>
+  <p class="small">Make sure all your answers are correct before you press Submit.</p>
+</div>
+
+<div id="iof-thanks" style="display:none">
+  <div class="head">
+    <div class="title">Order Form</div>
+    <p class="desc" id="iof-okline">We got your order form. Thank you!</p>
+  </div>
+  <div class="field">
+    <div class="lab"><b>Your copy</b></div>
+    <table>
+      <tr><td class="k">Instagram</td><td id="iof-s-ig"></td></tr>
+      <tr><td class="k">Receiver</td><td id="iof-s-name"></td></tr>
+      <tr><td class="k">Contact number</td><td id="iof-s-phone"></td></tr>
+      <tr><td class="k">Address</td><td id="iof-s-addr"></td></tr>
+      <tr><td class="k">Bank</td><td id="iof-s-bank"></td></tr>
+    </table>
+    <p class="small" id="iof-copyline"></p>
+  </div>
+  <div class="field">
+    <div class="lab"><b>NEXT STEP:</b> Send us screenshots of the items you want to order in our Instagram chat. Then we will send you your total invoice.</div>
+    <a class="btn2" id="iof-igbtn" href="#" style="display:none">Open our Instagram chat</a>
+    <p class="small">Something is wrong in your copy? Tell us in the Instagram chat.</p>
+  </div>
+</div>
+
+<div class="ver">Form version 5.8 (web page)</div>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('iof');
+
+  var API_URL = "https://script.google.com/macros/s/AKfycbzsVfvDz67UjSG908OUWXsWKE3QXIE9YEGLedsvB06rHALwrOiHXClF51kgKj_cixUQZg/exec";
+  function param(name) {
+    var m = String(location.search || '').match(new RegExp('[?&]' + name + '=([^&]*)'));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return ''; }
+  }
+  var mc = /^\d{1,18}$/.test(param('mc')) ? param('mc') : '';
+  var shop = '';
+  var bank = '';
+  var busy = false;
+  var seq = { city: 0, brgy: 0 };
+
+  function $(id) { return document.getElementById('iof-' + id); }
+
+  // talks to the Google script (it checks the form again, saves it, emails us and sends the Instagram copy)
+  function api(action, params, ok, fail) {
+    var isPost = (action === 'submit');
+    var url = API_URL, opt = { method: isPost ? 'POST' : 'GET' };
+    if (isPost) {
+      opt.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+      opt.body = JSON.stringify({ action: action, p: params });
+    } else {
+      var q = ['action=' + encodeURIComponent(action)];
+      for (var k in params) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      url += '?' + q.join('&');
+    }
+    var finished = false;
+    var timer = setTimeout(function () { if (!finished) { finished = true; fail('timeout'); } }, 60000);
+    fetch(url, opt)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (finished) return; finished = true; clearTimeout(timer); ok(j); })
+      .catch(function (e) { if (finished) return; finished = true; clearTimeout(timer); fail((e && e.message) ? e.message : String(e)); });
+  }
+  function listCall(action, params, ok, fail) {
+    api(action, params, function (j) { if (j && j.ok && j.list) ok(j.list); else fail((j && j.message) || 'failed'); }, fail);
+  }
+
+  function setOptions(sel, items, firstText) {
+    sel.innerHTML = '';
+    var o = document.createElement('option');
+    o.value = ''; o.textContent = firstText;
+    sel.appendChild(o);
+    for (var i = 0; i < items.length; i++) {
+      o = document.createElement('option');
+      o.value = items[i].c; o.textContent = items[i].l;
+      sel.appendChild(o);
+    }
+  }
+  function oneOption(sel, text, disabled) { setOptions(sel, [], text); sel.disabled = !!disabled; }
+
+  function setBad(field, msg) {
+    var box = $('f-' + field);
+    if (!box) return;
+    var isNext = box.className.indexOf('next') >= 0;
+    box.className = 'field' + (msg ? ' bad' : '') + (isNext ? ' next' : '');
+    box.querySelector('.err').textContent = msg || '';
+  }
+  function clearBad() {
+    var f = ['ig', 'name', 'phone', 'area', 'city', 'brgy', 'street', 'bank'];
+    for (var i = 0; i < f.length; i++) setBad(f[i], '');
+    $('top').style.display = 'none';
+  }
+  function topMsg(text) {
+    var t = $('top'); t.textContent = text; t.style.display = 'block';
+    if (t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // the blue bar on the left shows which address question to answer next
+  function glow(next) {
+    var ids = ['area', 'city', 'brgy'];
+    for (var gi = 0; gi < ids.length; gi++) {
+      var box = $('f-' + ids[gi]);
+      var bad = box.className.indexOf('bad') >= 0;
+      box.className = 'field' + (bad ? ' bad' : '') + (ids[gi] === next ? ' next' : '');
+    }
+  }
+
+  // ---- address dropdowns: province -> city -> barangay ----
+  function loadAreas() {
+    oneOption($('area'), 'Loading...', false);
+    listCall('areas', {}, function (list) {
+      setOptions($('area'), list, 'Choose');
+    }, function () {
+      oneOption($('area'), 'Could not load. Tap here to try again.', false);
+      topMsg('The address list did not load. Please check your internet, then tap the Province box again. If it still does not load, tap the 3 dots at the top right and choose Open in external browser.');
+    });
+  }
+  $('area').addEventListener('focus', function () { if (!$('area').value && $('area').options.length < 3) loadAreas(); });
+  $('area').addEventListener('change', function () {
+    var code = $('area').value;
+    seq.city++; seq.brgy++;
+    oneOption($('brgy'), 'Choose your city first', true);
+    $('brgyHelp').textContent = '';
+    if (!code) { oneOption($('city'), 'Choose your province first', true); glow('area'); return; }
+    oneOption($('city'), 'Loading...', true);
+    var my = seq.city;
+    listCall('cities', { area: code }, function (list) {
+      if (my !== seq.city) return;
+      setOptions($('city'), list, 'Choose');
+      $('city').disabled = false;
+      glow('city');
+    }, function () {
+      if (my !== seq.city) return;
+      oneOption($('city'), 'Could not load. Choose your province again.', true);
+      topMsg('The city list did not load. Please check your internet, then choose your province again.');
+    });
+  });
+  $('city').addEventListener('change', function () {
+    var code = $('city').value;
+    seq.brgy++;
+    $('brgyHelp').textContent = '';
+    if (!code) { oneOption($('brgy'), 'Choose your city first', true); glow('city'); return; }
+    oneOption($('brgy'), 'Loading...', true);
+    var my = seq.brgy;
+    listCall('barangays', { city: code }, function (list) {
+      if (my !== seq.brgy) return;
+      setOptions($('brgy'), list, 'Choose');
+      $('brgy').disabled = false;
+      glow('brgy');
+      $('brgyHelp').textContent = 'Cannot find your barangay? Send us a message in our Instagram chat.';
+    }, function () {
+      if (my !== seq.brgy) return;
+      oneOption($('brgy'), 'Could not load. Choose your city again.', true);
+      topMsg('The barangay list did not load. Please check your internet, then choose your city again.');
+    });
+  });
+  $('brgy').addEventListener('change', function () { glow(''); });
+
+  // ---- bank ----
+  function pickBank(v) {
+    bank = v;
+    var els = root.querySelectorAll('.bank');
+    for (var i = 0; i < els.length; i++) {
+      var on = els[i].getAttribute('data-bank') === v;
+      els[i].className = 'bank' + (on ? ' on' : '');
+      els[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    setBad('bank', '');
+  }
+  var bankEls = root.querySelectorAll('.bank');
+  for (var b = 0; b < bankEls.length; b++) {
+    (function (el) {
+      el.addEventListener('click', function () { pickBank(el.getAttribute('data-bank')); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickBank(el.getAttribute('data-bank')); } });
+    })(bankEls[b]);
+  }
+
+  // ---- checks on the phone (the Google script checks again) ----
+  function cleanIg(v) {
+    v = String(v || '').replace(/^\s+|\s+$/g, '');
+    var m = v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (m) v = m[1];
+    return v.replace(/^@+/, '');
+  }
+  function phoneOk(v) {
+    var d = String(v || '').replace(/[\s\-()]/g, '');
+    return /^(09\d{9}|\+?639\d{9})$/.test(d);
+  }
+  function check() {
+    var bad = 0;
+    var REQ = 'This is a required question';
+    function need(field, cond, msg) { if (!cond) { setBad(field, msg); bad++; } else setBad(field, ''); }
+    var ig = cleanIg($('ig').value);
+    need('ig', ig !== '', REQ);
+    if (ig !== '') need('ig', /^[A-Za-z0-9._]{1,30}$/.test(ig), 'Instagram usernames only have letters, numbers, dots and underscores.');
+    var nm = $('name').value.replace(/\s/g, '');
+    need('name', nm.length >= 2, nm === '' ? REQ : 'Please type the full name of the person who will receive the package.');
+    var ph = $('phone').value.replace(/\s/g, '');
+    need('phone', phoneOk($('phone').value), ph === '' ? REQ : 'Please type a mobile number like 09171234567.');
+    need('area', $('area').value !== '', REQ);
+    need('city', $('city').value !== '', REQ);
+    need('brgy', $('brgy').value !== '', REQ);
+    var st = $('street').value.replace(/\s/g, '');
+    need('street', st.length >= 3, st === '' ? REQ : 'Please type your house number and street.');
+    need('bank', bank !== '', REQ);
+    return bad;
+  }
+
+  function showThanks(res) {
+    var s = res.summary || {};
+    $('s-ig').textContent = '@' + (s.ig || '');
+    $('s-name').textContent = s.name || '';
+    $('s-phone').textContent = s.phone || '';
+    $('s-addr').textContent = s.address || '';
+    $('s-bank').textContent = s.bank || '';
+    $('okline').textContent = res.duplicate ? 'We already got this form. Thank you!' : 'We got your order form. Thank you!';
+    $('copyline').textContent = (res.dm === 'sent')
+      ? 'We also sent a copy of this form to your Instagram chat.'
+      : 'Please take a screenshot of this page. It is your copy.';
+    if (shop) { var a = $('igbtn'); a.href = 'https://ig.me/m/' + encodeURIComponent(shop); a.style.display = 'inline-block'; }
+    $('formView').style.display = 'none';
+    $('thanks').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function send() {
+    if (busy) return;
+    clearBad();
+    var bad = check();
+    if (bad) {
+      var first = root.querySelector('.field.bad');
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    busy = true;
+    $('send').disabled = true; $('send').textContent = 'Sending...';
+    var payload = {
+      ig: cleanIg($('ig').value), name: $('name').value, phone: $('phone').value, street: $('street').value,
+      area: $('area').value, city: $('city').value, brgy: $('brgy').value, bank: bank, mc: mc, website: $('website').value
+    };
+    function done() { busy = false; $('send').disabled = false; $('send').textContent = 'Submit'; }
+    api('submit', payload, function (res) {
+      done();
+      if (res && res.ok) { showThanks(res); return; }
+      if (res && res.errors) { for (var k in res.errors) setBad(k, res.errors[k]); }
+      topMsg((res && res.message) || 'Your form was not sent yet. Please fix the questions marked in red.');
+    }, function () {
+      done();
+      topMsg('Your form was NOT sent. Please check your internet and press Submit again. Your answers are still here.');
+    });
+  }
+  $('send').addEventListener('click', send);
+
+  // a red message goes away as soon as the customer fixes that question
+  var typed = ['ig', 'name', 'phone', 'street'];
+  for (var ti = 0; ti < typed.length; ti++) {
+    (function (id) { $(id).addEventListener('input', function () { setBad(id, ''); }); })(typed[ti]);
+  }
+  var picked = ['area', 'city', 'brgy'];
+  for (var pi = 0; pi < picked.length; pi++) {
+    (function (id) { $(id).addEventListener('change', function () { setBad(id, ''); if (id === 'area') { setBad('city', ''); setBad('brgy', ''); } if (id === 'city') setBad('brgy', ''); }); })(picked[pi]);
+  }
+
+  var ig0 = cleanIg(param('ig'));
+  if (ig0 && /^[A-Za-z0-9._]{1,30}$/.test(ig0)) $('ig').value = ig0;
+  loadAreas();
+  api('config', {}, function (j) { if (j && j.shop) shop = j.shop; }, function () {});
+})();
+</script>
+</body>
+</html>
