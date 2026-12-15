@@ -105,6 +105,12 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     <input type="text" id="iof-street" maxlength="120" autocomplete="street-address" placeholder="Your answer">
     <div class="err"></div>
   </div>
+  <div class="field" id="iof-f-zip">
+    <label for="iof-zip">ZIP code <span class="star">*</span></label>
+    <input type="text" id="iof-zip" maxlength="4" inputmode="numeric" autocomplete="postal-code" placeholder="Your answer">
+    <p class="small">4 numbers, like 1007. Not sure? Search Google for "ZIP code" and your barangay or city.</p>
+    <div class="err"></div>
+  </div>
 
   <div class="field" id="iof-f-bank">
     <div class="lab">Which bank will you pay to? <span class="star">*</span></div>
@@ -145,7 +151,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
   </div>
 </div>
 
-<div class="ver">Form version 5.9 (web page)</div>
+<div class="ver">Form version 6.0 (web page)</div>
 </div>
 </div>
 <script>
@@ -210,7 +216,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     box.querySelector('.err').textContent = msg || '';
   }
   function clearBad() {
-    var f = ['ig', 'name', 'phone', 'area', 'city', 'brgy', 'street', 'bank'];
+    var f = ['ig', 'name', 'phone', 'area', 'city', 'brgy', 'street', 'zip', 'bank'];
     for (var i = 0; i < f.length; i++) setBad(f[i], '');
     $('top').style.display = 'none';
   }
@@ -326,6 +332,8 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     need('brgy', $('brgy').value !== '', REQ);
     var st = $('street').value.replace(/\s/g, '');
     need('street', st.length >= 3, st === '' ? REQ : 'Please type your house number and street.');
+    var zp = $('zip').value.replace(/\s/g, '');
+    need('zip', /^\d{4}$/.test(zp), zp === '' ? REQ : 'A ZIP code has 4 numbers, like 1007.');
     need('bank', bank !== '', REQ);
     return bad;
   }
@@ -350,7 +358,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
 
   // "Submit another form": a fresh empty form on the same page (no need to open the link again)
   function newForm() {
-    var t = ['ig', 'name', 'phone', 'street', 'website'];
+    var t = ['ig', 'name', 'phone', 'street', 'zip', 'website'];
     for (var i = 0; i < t.length; i++) $(t[i]).value = '';
     prefillIg();
     seq.city++; seq.brgy++;
@@ -379,7 +387,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
     busy = true;
     $('send').disabled = true; $('send').textContent = 'Sending...';
     var payload = {
-      ig: cleanIg($('ig').value), name: $('name').value, phone: $('phone').value, street: $('street').value,
+      ig: cleanIg($('ig').value), name: $('name').value, phone: $('phone').value, street: $('street').value, zip: $('zip').value.replace(/\s/g, ''),
       area: $('area').value, city: $('city').value, brgy: $('brgy').value, bank: bank, mc: mc, website: $('website').value
     };
     function done() { busy = false; $('send').disabled = false; $('send').textContent = 'Submit'; }
@@ -396,7 +404,7 @@ html, body { margin: 0; padding: 0; background: #f0ebf8; }
   $('send').addEventListener('click', send);
 
   // a red message goes away as soon as the customer fixes that question
-  var typed = ['ig', 'name', 'phone', 'street'];
+  var typed = ['ig', 'name', 'phone', 'street', 'zip'];
   for (var ti = 0; ti < typed.length; ti++) {
     (function (id) { $(id).addEventListener('input', function () { setBad(id, ''); }); })(typed[ti]);
   }
